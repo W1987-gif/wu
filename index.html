@@ -1,137 +1,56 @@
 <!doctype html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#6e1f2b">
-  <meta name="description" content="餡在很紅｜林口爆餡紅豆餅。招牌紅豆、香濃奶油、玉米起司、抹茶卡士達、古早味蘿蔔絲，每份 $25。">
-  <title>餡在很紅｜爆餡紅豆餅</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
-  <style>
-    :root{--wine:#70212d;--wine2:#8e303c;--brown:#4d2a1d;--gold:#d8ad52;--cream:#fff9eb;--paper:#fffdf6;--ink:#4b2a20;--muted:#80685a}
-    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--cream);color:var(--ink);font-family:"Noto Sans TC",sans-serif}
-    a{color:inherit;text-decoration:none} img{display:block;max-width:100%}
-    .topbar{position:sticky;top:0;z-index:20;background:rgba(255,249,235,.94);backdrop-filter:blur(12px);border-bottom:1px solid #ead9b6}
-    .nav{max-width:1160px;margin:auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-    .brand{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--wine);letter-spacing:.04em}.brand img{width:58px;height:42px;object-fit:contain;border-radius:8px}
-    .navlinks{display:flex;align-items:center;gap:28px;font-size:14px;font-weight:700}.navlinks a:hover{color:var(--wine2)}
-    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--wine);color:#fff8e8;padding:12px 22px;border-radius:999px;font-weight:800;box-shadow:0 5px 0 #4c1720;transition:.2s}
-    .nav-cta:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 #4c1720}
-    .hero{max-width:1160px;margin:0 auto;padding:44px 24px 62px;display:grid;grid-template-columns:1fr 1.08fr;gap:42px;align-items:center}
-    .eyebrow{display:inline-block;color:var(--wine);font-weight:900;letter-spacing:.16em;border:1px solid #d9b96f;border-radius:999px;padding:7px 14px;background:#fff5d9}
-    h1{font-family:"Noto Serif TC",serif;font-size:clamp(44px,6vw,76px);line-height:1.13;letter-spacing:.02em;margin:20px 0 16px;color:var(--brown)}
-    h1 em{font-style:normal;color:var(--wine)} .hero p{font-size:18px;line-height:1.9;color:#715849;margin:0 0 26px}
-    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}.btn.secondary{background:#fff8e8;color:var(--wine);border:1px solid #d8b66b;box-shadow:0 5px 0 #d8b66b}
-    .hero-visual{position:relative}.hero-visual:before{content:"";position:absolute;inset:18px -14px -14px 18px;border:2px solid #dfbd70;border-radius:28px;z-index:0}
-    .hero-visual img{position:relative;z-index:1;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:24px;box-shadow:0 18px 45px #5c321c24}
-    .stamp{position:absolute;z-index:2;right:-16px;bottom:24px;background:var(--wine);color:#fff3dc;border:5px double #f5d68b;border-radius:50%;width:116px;height:116px;display:grid;place-items:center;text-align:center;font-weight:900;line-height:1.35;transform:rotate(9deg);box-shadow:0 8px 20px #4d2a1d35}
-    .ticker{background:var(--wine);color:#fff4df;text-align:center;padding:14px 12px;font-weight:800;letter-spacing:.08em}
-    section{padding:76px 24px}.section-inner{max-width:1100px;margin:auto}.section-kicker{text-align:center;color:#a17a31;font-weight:900;letter-spacing:.2em;font-size:13px}
-    h2{text-align:center;font-family:"Noto Serif TC",serif;font-size:clamp(30px,4vw,44px);margin:10px 0 12px;color:var(--brown)}
-    .lead{text-align:center;color:var(--muted);line-height:1.8;margin:0 auto 34px;max-width:650px}
-    .menu-section{background:#fffdf7}.menu-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
-    .menu-card{background:#fff8e9;border:1px solid #ecdcb8;border-radius:18px;padding:22px 14px;text-align:center;box-shadow:0 8px 20px #5b35100b}
-    .food-icon{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:#f3dfad;margin:0 auto 14px;font-size:32px}
-    .menu-card h3{font-size:17px;margin:0 0 7px;color:var(--brown)}.menu-card p{font-size:13px;color:#8b7464;margin:0 0 12px;min-height:20px}
-    .price{display:inline-block;background:var(--wine);color:#fff4df;border-radius:999px;padding:5px 15px;font-weight:900}
-    .promo{background:linear-gradient(135deg,#f4e4bc,#fff8e8 55%,#f1dca9)}
-    .promo-layout{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}.promo-copy h2{text-align:left;margin-top:0}.promo-copy .lead{text-align:left;margin:0 0 22px}
-    .deal{display:flex;align-items:center;gap:16px;margin:14px 0}.deal-bubble{flex:0 0 88px;height:88px;border-radius:50%;background:var(--wine);color:#ffe9bc;display:grid;place-items:center;text-align:center;font-size:22px;font-weight:900;border:5px double #e9c36c;box-shadow:0 5px 0 #9b7540}
-    .deal strong{display:block;font-size:20px;color:var(--wine)}.deal span{font-size:14px;color:#785f4f;line-height:1.7}
-    .promo-layout img{width:100%;max-height:610px;object-fit:contain;border-radius:18px;filter:drop-shadow(0 12px 18px #613a1c18)}
-    .story{display:grid;grid-template-columns:.9fr 1.1fr;gap:42px;align-items:center}.story img{width:100%;border-radius:22px;box-shadow:0 12px 35px #5c321c1a}.story h2{text-align:left}.story p{line-height:2;color:#765d4d}
-    .location{background:var(--wine);color:#fff4df}.location h2{color:#fff1d6}.location .section-kicker{color:#e9c36c}.location .lead{color:#f0d9bd}
-    .info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:780px;margin:30px auto}
-    .info{border:1px solid #b66a6d;background:#ffffff0b;border-radius:16px;padding:22px;text-align:center}.info small{display:block;color:#e8c58a;font-weight:800;letter-spacing:.12em;margin-bottom:8px}.info strong{font-size:18px;line-height:1.7}
-    .map-link{display:table;margin:0 auto;background:#f8e4b5;color:var(--wine);padding:13px 24px;border-radius:999px;font-weight:900}
-    footer{padding:24px;text-align:center;color:#947c68;font-size:13px;background:#fff9eb}
-    @media(max-width:850px){.hero{grid-template-columns:1fr;gap:30px;padding-top:30px}.hero-copy{text-align:center}.hero-actions{justify-content:center}.hero-visual{max-width:620px;margin:auto}.menu-grid{grid-template-columns:repeat(2,1fr)}.menu-card:last-child{grid-column:1/-1}.promo-layout,.story{grid-template-columns:1fr}.promo-copy h2,.story h2{text-align:center}.promo-copy .lead{text-align:center}.promo-layout img{max-height:520px}.navlinks{gap:14px}.navlinks a:not(.nav-cta){display:none}}
-    @media(max-width:480px){.nav{padding:8px 16px}.brand img{width:48px}.nav-cta{padding:10px 14px;font-size:13px}.hero{padding:26px 18px 46px}section{padding:58px 18px}.hero p{font-size:16px}.menu-grid{gap:10px}.menu-card{padding:18px 8px}.menu-card h3{font-size:15px}.info-grid{grid-template-columns:1fr}.stamp{width:90px;height:90px;font-size:14px;right:-7px}}
-  </style>
-</head>
-<body>
-  <header class="topbar">
-    <nav class="nav">
-      <a class="brand" href="#home"><img src="assets/logo.jpg" alt="餡在很紅品牌吉祥物"><span>餡在很紅</span></a>
-      <div class="navlinks">
-        <a href="#menu">人氣口味</a><a href="#promo">優惠活動</a><a href="#about">品牌故事</a>
-        <a class="nav-cta" href="#visit">來店找我們</a>
-      </div>
-    </nav>
-  </header>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#21110f"><title>炸出名堂｜一口酥香，炸出名堂</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700;900&family=Noto+Serif+TC:wght@500;700;900&display=swap');
+:root{--wine:#741f1b;--gold:#d9b477;--cream:#f5efdf;--ink:#211513;--muted:#76675b}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'Noto Sans TC',sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,90%);margin:auto}.top{background:#180e0c;color:#dfc9a5;text-align:center;padding:8px;font-size:12px;letter-spacing:.15em}header{position:sticky;top:0;z-index:5;background:#211311f5;color:var(--cream);border-bottom:1px solid #d9b47755}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font:900 20px 'Noto Serif TC';letter-spacing:.12em;color:var(--gold)}.brand small{display:block;font:9px 'Noto Sans TC';letter-spacing:.18em}nav{display:flex;gap:25px;font-size:13px}nav a:hover{color:var(--gold)}.cta,.btn{background:var(--gold);color:#281511;padding:12px 20px;font-weight:900;border:1px solid var(--gold);display:inline-block}.toggle{display:none;background:none;color:white;border:1px solid #d9b477;padding:8px}
+.hero{background:radial-gradient(ellipse at 75% 48%,#9c5030,transparent 35%),radial-gradient(ellipse at 12% 85%,#6b201b,transparent 42%),linear-gradient(115deg,#170e0d,#321714 55%,#100b0a);color:var(--cream);overflow:hidden}.hero-in{min-height:620px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:25px}.eyebrow{font-size:11px;color:var(--gold);font-weight:900;letter-spacing:.28em}.hero h1{font:900 clamp(64px,9vw,112px)/1.12 'Noto Serif TC';letter-spacing:.14em;margin:18px 0}.hero h1 span{display:block;color:var(--gold)}.sub{font:700 23px 'Noto Serif TC';letter-spacing:.18em}.hero p{max-width:510px;color:#d7c6ad;line-height:2.1}.actions{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-top:28px}.plain{border-bottom:1px solid var(--gold);padding:10px 0;color:#eddbbc;font-size:13px}.visual{height:450px;display:grid;place-items:center;position:relative}.plate{width:min(370px,85%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff1d4,#c9a77c 57%,#503326 59%,#160d0b 66%);border:5px solid #d8c4a3;display:grid;place-items:center;box-shadow:0 30px 60px #0009}.food{font-size:clamp(140px,20vw,220px);filter:drop-shadow(12px 20px 9px #29150f);transform:rotate(-10deg)}.seal{position:absolute;right:0;bottom:8%;writing-mode:vertical-rl;background:var(--wine);border:1px solid var(--gold);color:var(--gold);padding:15px;letter-spacing:.2em}.ticker{background:var(--wine);color:white;text-align:center;padding:14px;letter-spacing:.2em;font:700 13px 'Noto Serif TC'}.ticker b{color:var(--gold);padding:0 18px}
+section{scroll-margin-top:75px}.section{padding:82px 0}.head{text-align:center;margin-bottom:40px}.head .eyebrow{color:var(--wine)}.head h2{font:900 clamp(30px,4vw,44px) 'Noto Serif TC';letter-spacing:.12em;margin:10px 0}.head p{color:var(--muted);font-size:14px;line-height:1.9}.story{background:#e9dfca}.storygrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}.storyart{min-height:340px;display:grid;place-items:center;background:radial-gradient(circle,#a85c35,#4c211b 60%,#21110f);position:relative}.storyart:after{content:'';position:absolute;width:280px;height:280px;border:1px solid #dfbd7c88;border-radius:50%}.storyart span{font-size:145px;z-index:1}.storycopy h2{font:900 42px/1.4 'Noto Serif TC';margin:12px 0}.storycopy p{color:#66584c;line-height:2.1}.signature{color:var(--wine);font:700 14px 'Noto Serif TC';margin-top:25px}
+.menu{background:#211513;color:var(--cream)}.menu .head .eyebrow{color:var(--gold)}.menu .head p{color:#c8b8a1}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:linear-gradient(150deg,#48261e,#241513);border:1px solid #b78c5355;padding:12px}.photo{height:205px;display:grid;place-items:center;background:radial-gradient(circle,#d49b55,#783b25 70%);position:relative}.photo:after{content:'';position:absolute;inset:12px;border:1px solid #f1d5a477}.photo span{font-size:105px;z-index:1;filter:drop-shadow(8px 14px 7px #160a07)}.card:nth-child(2) .photo{background:radial-gradient(circle,#bb623a,#431a16 70%)}.card:nth-child(3) .photo{background:radial-gradient(circle,#d3ae6d,#56321f 70%)}.body{padding:17px 12px}.body small{color:var(--gold);letter-spacing:.2em}.body h3{font:700 20px 'Noto Serif TC';margin:8px 0}.body p{color:#c9b8a2;font-size:13px;line-height:1.8;margin:0}.note{text-align:center;color:#a99983;font-size:11px;margin-top:22px}
+.values{background:#eee5d2}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.value{background:#faf6ed;border:1px solid #d7c8ac;padding:28px;text-align:center}.icon{font-size:30px;color:var(--wine)}.value h3{font:700 19px 'Noto Serif TC'}.value p{font-size:13px;line-height:1.9;color:var(--muted)}
+.pack{background:#fffaf0}.packgrid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}.packart{min-height:320px;background:#e9dcc3;display:grid;place-items:center}.bucket{width:205px;height:220px;background:linear-gradient(90deg,#ead8b9,#fff8e9,#d6bd96);clip-path:polygon(8% 0,92% 0,79% 100%,21% 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--wine);font:900 22px 'Noto Serif TC';filter:drop-shadow(8px 14px 10px #5b4634)}.bucket b{font-size:52px}.bucket small{font:9px 'Noto Sans TC'}.packcopy h2{font:900 34px 'Noto Serif TC'}.packcopy p{color:var(--muted);line-height:2}.pill{display:inline-block;border:1px solid #bca477;color:#4c5945;padding:7px 10px;font-size:11px;margin:4px}
+.banner{background:linear-gradient(110deg,#70201b,#351411);color:white;padding:65px 0}.bannerin{display:flex;justify-content:space-between;align-items:center;gap:25px}.banner h2{font:900 clamp(28px,4vw,42px) 'Noto Serif TC';margin:10px 0}.banner p{color:#e0cdb2}footer{background:#170e0d;color:#c9b89e;padding:36px 0 22px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-bottom:1px solid #d9b47733;padding-bottom:24px}.foot strong{font:900 23px 'Noto Serif TC';color:var(--gold)}.links{display:flex;gap:18px;flex-wrap:wrap;font-size:12px}.bottom{font-size:10px;color:#978672;padding-top:18px;line-height:1.8}
+@media(max-width:800px){nav{display:none;position:absolute;top:72px;left:0;right:0;background:#211311;padding:20px 5%;flex-direction:column}nav.show{display:flex}.toggle{display:block}.cta{display:none}.hero-in{grid-template-columns:1fr;padding:50px 0 25px}.hero-copy{text-align:center}.hero-copy p{margin:auto}.actions{justify-content:center}.visual{height:320px}.plate{width:260px}.food{font-size:150px}.seal{right:7%}.storygrid,.packgrid{grid-template-columns:1fr;gap:30px}.cards{grid-template-columns:1fr 1fr}.bannerin{display:block;text-align:center}.banner .btn{margin-top:15px}}
+@media(max-width:540px){.section{padding:60px 0}.hero h1{font-size:65px}.visual{height:280px}.plate{width:220px}.food{font-size:125px}.cards,.three{grid-template-columns:1fr}.storycopy h2{font-size:34px}.storyart{min-height:260px}.packart{min-height:270px}}
 
-  <main id="home">
-    <div class="hero">
-      <div class="hero-copy">
-        <span class="eyebrow">林口人氣・爆餡紅豆餅</span>
-        <h1>今天的幸福，<br><em>餡在很紅。</em></h1>
-        <p>外皮香酥、內餡飽滿。從經典紅豆到濃郁奶油，每一口都是剛剛好的療癒，讓忙碌的日子也甜一點。</p>
-        <div class="hero-actions"><a class="btn" href="#menu">探索人氣口味</a><a class="btn secondary" href="#visit">店址與營業時間</a></div>
-      </div>
-      <div class="hero-visual">
-        <img src="assets/hero.jpg" alt="餡在很紅多種口味爆餡紅豆餅與飲品">
-        <div class="stamp">下午點心<br>首選 ♡</div>
-      </div>
-    </div>
+.carttop{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:10px 14px;cursor:pointer;font-weight:700}.carttop b{background:var(--gold);color:#211513;border-radius:20px;padding:2px 7px}.categorybar{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 24px}.categorybar a{border:1px solid #b78c53;color:var(--gold);padding:8px 14px;font-size:12px}.product-actions{display:flex;gap:8px;margin-top:15px}.product-actions button{flex:1;padding:10px 6px;border:1px solid var(--gold);cursor:pointer;font-weight:700}.detailbtn{background:transparent;color:var(--gold)}.addbtn{background:var(--gold);color:#211513}.price{color:var(--gold);font-weight:900;font-size:18px;margin-top:12px}.store{background:#e9dfca}.storegrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.storegrid>div{background:#faf6ed;padding:28px;line-height:2}.mapplaceholder{display:grid;place-content:center;text-align:center;min-height:220px;background:#ded5c3;color:var(--wine);font-size:22px;font-weight:900}.mapplaceholder small{font-size:12px;font-weight:400}.cartshade,.modalshade{display:none;position:fixed;inset:0;background:#0009;z-index:20}.cartshade.open,.modalshade.open{display:block}.cartpanel{position:fixed;z-index:21;right:0;top:0;height:100dvh;width:min(430px,92vw);background:#f5efdf;color:#211513;transform:translateX(105%);transition:.25s;display:flex;flex-direction:column;padding:22px}.cartpanel.open{transform:translateX(0)}.carthead,.total{display:flex;align-items:center;justify-content:space-between}.carthead button,.modalclose{border:0;background:none;font-size:22px;cursor:pointer}.cartitems{overflow:auto;flex:1;padding:12px 0}.cartrow{display:grid;grid-template-columns:1fr auto;gap:8px;border-bottom:1px solid #d6c8ad;padding:14px 0}.cartrow small{display:block;color:#76675b}.qty{display:flex;align-items:center;gap:8px}.qty button{width:28px;height:28px;border:1px solid #bca477;background:white}.cartfoot{border-top:1px solid #cdbb99;padding-top:16px}.total{font-size:18px;margin-bottom:15px}.checkout{width:100%;border:0;cursor:pointer}.empty{text-align:center;color:#76675b;padding:40px 0}.modalshade{z-index:30;align-items:center;justify-content:center;padding:18px}.modalshade.open{display:flex}.detailmodal,.checkoutmodal{position:relative;background:#f5efdf;color:#211513;width:min(520px,100%);max-height:90dvh;overflow:auto;padding:28px}.detailmodal .modalclose,.checkoutmodal .modalclose{position:absolute;right:15px;top:12px}.detailmodal h2,.checkoutmodal h2{font-family:'Noto Serif TC';margin-top:8px}.detailmodal p,.formhint{line-height:1.8;color:#76675b}.checkoutmodal label{display:block;font-weight:700;margin:14px 0}.checkoutmodal input,.checkoutmodal select,.checkoutmodal textarea{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #cbb995;background:#fffdf8;font:inherit}.checkoutmodal textarea{min-height:75px}.summaryline{display:flex;justify-content:space-between;padding:6px 0}.contact-actions{display:flex;gap:16px;align-items:center}.storegrid h3{font-family:'Noto Serif TC'}
+@media(max-width:800px){.carttop{margin-left:auto}.nav{gap:10px}.storegrid{grid-template-columns:1fr}.contact-actions{justify-content:center;margin-top:18px}}
+</style></head><body>
+<div class="top">一口酥香，炸出名堂　✦　用心現炸・分享好滋味</div>
+<header><div class="wrap nav"><a class="brand" href="#home">炸出名堂<small>ZHA CHU MING TANG</small></a><nav id="nav"><a href="#home">首頁</a><a href="#story">品牌故事</a><a href="#menu">招牌菜單</a><a href="#values">品牌理念</a><a href="#pack">環保包裝</a><a href="#contact">門市資訊</a><a href="#menu">產品分類</a><a href="#menu">人氣商品</a></nav><button class="carttop" id="openCart">🛒 購物車 <b id="cartCount">0</b></button><a class="cta" href="#menu">探索美味 ↗</a><button class="toggle" id="toggle">☰</button></div></header>
+<main><section class="hero" id="home"><div class="wrap hero-in"><div class="hero-copy"><div class="eyebrow">THE ART OF FRIED CHICKEN · BRAND CONCEPT</div><h1>炸出<span>名堂</span></h1><div class="sub">一口酥香，炸出名堂。</div><p>從嚴選食材到細心調味，從裹粉到起鍋，每一道工序都不願將就。把剛剛好的酥脆與熱騰騰的心意，送到每一位喜愛炸雞的人手中。</p><div class="actions"><a class="btn" href="#menu">探索招牌美味　↗</a><a class="plain" href="#story">認識炸出名堂 →</a></div></div><div class="visual"><div class="plate"><div class="food">🍗</div></div><div class="seal">職人用心・現炸出品</div></div></div></section>
+<div class="ticker">嚴選食材 <b>✦</b> 用心醃製 <b>✦</b> 酥脆現炸 <b>✦</b> 分享好滋味 <b>✦</b> 炸出名堂</div>
+<section class="section story" id="story"><div class="wrap storygrid"><div class="storyart"><span>🍗</span></div><div class="storycopy"><div class="eyebrow">OUR STORY</div><h2>一塊入魂，<br>炸出好名聲。</h2><p>「炸出名堂」相信，一份好吃的炸雞，不只是填飽肚子的選擇，更是生活裡值得分享的小小幸福。</p><p>我們把心意放進每個細節：認真挑選食材、細心調配風味、掌握每一次起鍋的火候。希望每一口酥香，都能成為你想再回來的理由。</p><div class="signature">不為平凡而來，只為美味而生。—— 炸出名堂</div></div></div></section>
+<section class="section menu" id="menu"><div class="wrap"><div class="head"><div class="eyebrow">SIGNATURE MENU</div><h2>招牌美味，酥香登場</h2><p>專注炸雞與人氣炸物，讓每一份熱騰騰都有自己的名堂。</p></div><div class="categorybar"><a href="#menu">全部商品</a><a href="#menu">人氣炸雞</a><a href="#menu">炸物小點</a><a href="#menu">套餐系列</a></div><div class="cards" id="productGrid"></div><div class="note">※ 購物車功能展示版：目前價格為暫定示範價，正式上線前請依實際菜單修改；實際品項、份量及售價以正式公告為準。本品牌菜單不含飲品。</div></div></section>
+<section class="section values" id="values"><div class="wrap"><div class="head"><div class="eyebrow">OUR PROMISE</div><h2>好味道，來自每一份堅持</h2><p>把看不見的細節做好，讓吃得到的美味說話。</p></div><div class="three"><article class="value"><div class="icon">✦</div><h3>品質堅持</h3><p>重視食材挑選與保存細節，讓每一份餐點都有值得信賴的品質。</p></article><article class="value"><div class="icon">♨</div><h3>職人精神</h3><p>用心醃製、講究裹粉與火候，追求外酥內嫩的理想口感。</p></article><article class="value"><div class="icon">♡</div><h3>真誠待客</h3><p>用熱情招呼每一位客人，讓一份炸雞成為分享快樂的開始。</p></article></div></div></section>
+<section class="section pack" id="pack"><div class="wrap packgrid"><div class="packart"><div class="bucket"><b>🐔</b>炸出名堂<small>一口酥香・炸出名堂</small></div></div><div class="packcopy"><div class="eyebrow">THOUGHTFUL PACKAGING</div><h2>美味帶著走，心意不打折。</h2><p>以品牌專屬外帶桶與環保餐盒延伸視覺識別，讓每一次外帶，都能帶走炸出名堂的品牌印象。包裝材質與食品接觸、耐油及回收規格，將依正式採購標準確認。</p><span class="pill">品牌外帶全家桶</span><span class="pill">環保餐盒企劃</span><span class="pill">期間限定包裝</span></div></div></section>
+<section class="banner" id="contact"><div class="wrap bannerin"><div><div class="eyebrow">COME FOR THE CRUNCH</div><h2>今天，就炸出一點好心情。</h2><p>一塊用心的炸雞，炸出屬於我們的名堂。</p></div><div class="contact-actions"><a class="btn" href="#store">門市資訊　↗</a><a class="plain" href="javascript:void(0)" onclick="alert('請先填入正式 LINE 連結')">LINE 聯絡</a></div></div></section><section class="section store" id="store"><div class="wrap"><div class="head"><div class="eyebrow">FIND US</div><h2>門市資訊・聯絡我們</h2><p>正式營業資訊確認後，將在這裡提供電話、LINE 與 Google 地圖導航。</p></div><div class="storegrid"><div><h3>炸出名堂</h3><p>📍 門市地址：待正式公告</p><p>☎️ 聯絡電話：待正式公告</p><p>🕒 營業時間：待正式公告</p></div><div class="mapplaceholder">📍<br>門市地圖位置<br><small>尚未設定正式地址</small></div></div></div></section></main>
+<div class="cartshade" id="cartShade"></div><aside class="cartpanel" id="cartPanel" aria-label="購物車"><div class="carthead"><h2>購物車</h2><button id="closeCart" aria-label="關閉">✕</button></div><div id="cartItems" class="cartitems"><p class="empty">購物車目前是空的</p></div><div class="cartfoot"><div class="total"><span>商品總計</span><strong id="cartTotal">NT$ 0</strong></div><button class="btn checkout" id="checkoutBtn">填寫訂購資料</button></div></aside>
+<div class="modalshade" id="detailShade"><div class="detailmodal"><button class="modalclose" id="closeDetail">✕</button><div id="detailContent"></div></div></div>
+<div class="modalshade" id="checkoutShade"><form class="checkoutmodal" id="orderForm"><button type="button" class="modalclose" id="closeCheckout">✕</button><h2>填寫訂購資料</h2><p class="formhint">此版本為前端購物車示範，送出後會顯示訂單摘要，不會自動傳送至店家。</p><label>姓名<input name="customer" required placeholder="請輸入姓名"></label><label>聯絡電話<input name="phone" type="tel" required placeholder="請輸入電話"></label><label>取餐方式<select name="pickup" required><option value="">請選擇</option><option>門市自取</option><option>外送（需另行確認）</option></select></label><label>備註<textarea name="note" placeholder="例如：不要辣、希望取餐時間"></textarea></label><div id="orderSummary"></div><button class="btn checkout" type="submit">確認送出訂單</button></form></div>
+<footer><div class="wrap"><div class="foot"><strong>炸出名堂<br><small style="font:9px 'Noto Sans TC';letter-spacing:.2em">ZHA CHU MING TANG</small></strong><div class="links"><a href="#home">回到首頁</a><a href="#story">品牌故事</a><a href="#menu">招牌菜單</a><a href="#values">品牌理念</a><a href="#pack">環保包裝</a></div></div><div class="bottom">© 2026 炸出名堂 BRAND CONCEPT. ALL RIGHTS RESERVED.<br>本網站為創業企劃／品牌展示概念版，門市地址、電話、社群帳號、營業時間、售價與線上付款功能待品牌正式成立後補齊。</div></div></footer>
+<script>
+const products=[
+{id:1,name:'經典原味炸雞',category:'人氣炸雞',price:85,emoji:'🍗',desc:'金黃酥脆外衣，搭配鮮嫩多汁口感，呈現最純粹的炸雞香氣。',portion:'份量依正式菜單公告'},
+{id:2,name:'韓式甜辣炸雞',category:'人氣炸雞',price:95,emoji:'🌶️',desc:'甜香與微辣交織，層層堆疊風味，讓人一口接一口。',portion:'份量依正式菜單公告'},
+{id:3,name:'起司椒鹽炸雞',category:'人氣炸雞',price:95,emoji:'🧀',desc:'濃郁起司香搭配鹹香椒鹽，帶來飽滿又過癮的滋味。',portion:'份量依正式菜單公告'},
+{id:4,name:'人氣酥炸小點',category:'炸物小點',price:65,emoji:'🍟',desc:'薯條、洋蔥圈、地瓜薯條等人氣炸物，分享時刻更滿足。',portion:'品項可依當日供應調整'},
+{id:5,name:'無骨雞塊・雞米花',category:'炸物小點',price:75,emoji:'🍿',desc:'方便入口、份量剛好，無論獨享或分享都合適。',portion:'份量依正式菜單公告'},
+{id:6,name:'超值炸雞套餐',category:'套餐系列',price:149,emoji:'🍱',desc:'精選炸雞搭配人氣炸物，打造一餐剛剛好的滿足。',portion:'套餐內容依正式菜單公告'}];
+const cart={};const $=id=>document.getElementById(id);const money=n=>'NT$ '+n.toLocaleString('zh-TW');
+function renderProducts(){ $('productGrid').innerHTML=products.map(p=>`<article class="card"><div class="photo"><span>${p.emoji}</span></div><div class="body"><small>${p.category}</small><h3>${p.name}</h3><p>${p.desc}</p><div class="price">${money(p.price)} <small style="color:#bba98f;font-weight:400">（暫定示範價）</small></div><div class="product-actions"><button class="detailbtn" onclick="showDetail(${p.id})">查看介紹</button><button class="addbtn" onclick="addToCart(${p.id})">加入購物車</button></div></div></article>`).join('')}
+function addToCart(id){cart[id]=(cart[id]||0)+1;renderCart();openCart()}
+function changeQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];renderCart()}
+function renderCart(){let ids=Object.keys(cart);$('cartCount').textContent=ids.reduce((s,id)=>s+cart[id],0);$('cartItems').innerHTML=ids.length?ids.map(id=>{let p=products.find(x=>x.id==id);return `<div class="cartrow"><div><b>${p.name}</b><small>${money(p.price)}／份</small></div><div class="qty"><button onclick="changeQty(${id},-1)">−</button>${cart[id]}<button onclick="changeQty(${id},1)">＋</button><button onclick="changeQty(${id},-${cart[id]})" title="刪除">✕</button></div></div>`}).join(''):'<p class="empty">購物車目前是空的</p>';$('cartTotal').textContent=money(ids.reduce((s,id)=>s+products.find(p=>p.id==id).price*cart[id],0))}
+function openCart(){$('cartPanel').classList.add('open');$('cartShade').classList.add('open')}function closeCart(){$('cartPanel').classList.remove('open');$('cartShade').classList.remove('open')}
+function showDetail(id){let p=products.find(x=>x.id===id);$('detailContent').innerHTML=`<div style="font-size:76px">${p.emoji}</div><small>${p.category}</small><h2>${p.name}</h2><p>${p.desc}</p><p>份量：${p.portion}</p><div class="price">${money(p.price)}（暫定示範價）</div><button class="btn checkout" onclick="addToCart(${id});$('detailShade').classList.remove('open')">加入購物車</button>`;$('detailShade').classList.add('open')}
+$('openCart').onclick=openCart;$('closeCart').onclick=closeCart;$('cartShade').onclick=closeCart;$('closeDetail').onclick=()=>$('detailShade').classList.remove('open');$('detailShade').onclick=e=>{if(e.target===$('detailShade'))$('detailShade').classList.remove('open')};$('checkoutBtn').onclick=()=>{if(!Object.keys(cart).length){alert('請先加入商品');return}closeCart();$('orderSummary').innerHTML=Object.keys(cart).map(id=>{let p=products.find(x=>x.id==id);return `<div class="summaryline"><span>${p.name} × ${cart[id]}</span><b>${money(p.price*cart[id])}</b></div>`}).join('')+`<hr><div class="summaryline"><b>總計</b><b>${$('cartTotal').textContent}</b></div>`;$('checkoutShade').classList.add('open')};$('closeCheckout').onclick=()=>$('checkoutShade').classList.remove('open');$('checkoutShade').onclick=e=>{if(e.target===$('checkoutShade'))$('checkoutShade').classList.remove('open')};$('orderForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);let lines=Object.keys(cart).map(id=>{let p=products.find(x=>x.id==id);return `${p.name} x ${cart[id]}：${money(p.price*cart[id])}`}).join('
+');alert(`訂單資料已在此頁整理完成（示範模式）
+姓名：${f.get('customer')}
+電話：${f.get('phone')}
+取餐：${f.get('pickup')}
+${lines}
+總計：${$('cartTotal').textContent}
 
-    <div class="ticker">一口車輪餅，開啟美好午後　✦　新鮮好餡・每日甜蜜</div>
-
-    <section class="menu-section" id="menu">
-      <div class="section-inner">
-        <div class="section-kicker">OUR FAVORITES</div>
-        <h2>人氣菜單・每份 $25</h2>
-        <p class="lead">五款人氣口味，鹹甜都有。想吃經典、想來點濃郁，今天就挑一份喜歡的。</p>
-        <div class="menu-grid">
-          <article class="menu-card"><div class="food-icon">🫘</div><h3>招牌紅豆</h3><p>經典綿密紅豆餡</p><span class="price">$25</span></article>
-          <article class="menu-card"><div class="food-icon">🥛</div><h3>香濃奶油</h3><p>滑順奶香好滋味</p><span class="price">$25</span></article>
-          <article class="menu-card"><div class="food-icon">🌽</div><h3>玉米起司</h3><p>鹹香濃郁、口口滿足</p><span class="price">$25</span></article>
-          <article class="menu-card"><div class="food-icon">🍵</div><h3>抹茶卡士達</h3><p>茶香與奶香交織</p><span class="price">$25</span></article>
-          <article class="menu-card"><div class="food-icon">🥕</div><h3>古早味蘿蔔絲</h3><p>熟悉的台式鹹香</p><span class="price">$25</span></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="promo" id="promo">
-      <div class="section-inner promo-layout">
-        <div class="promo-copy">
-          <div class="section-kicker" style="text-align:left">SPECIAL DEALS</div>
-          <h2>好餡分享，優惠加倍！</h2>
-          <p class="lead">揪朋友一起吃，把喜歡的美味分享出去。活動內容依店內現場公告為準。</p>
-          <div class="deal"><div class="deal-bubble">買十<br>送一</div><div><strong>買十送一</strong><span>紅豆餅一起買，分享更划算。</span></div></div>
-          <div class="deal"><div class="deal-bubble" style="background:#fff7e7;color:var(--wine)">打卡<br>送禮</div><div><strong>打卡送招牌紅豆餅一顆</strong><span>到店打卡，享受一份甜蜜小驚喜。</span></div></div>
-        </div>
-        <img src="assets/opening-promo.jpg" alt="餡在很紅開幕優惠活動：買十送一、打卡送招牌紅豆餅">
-      </div>
-    </section>
-
-    <section id="about">
-      <div class="section-inner story">
-        <img src="assets/hero.jpg" alt="餡在很紅車輪餅與飲品">
-        <div>
-          <div class="section-kicker" style="text-align:left">A LITTLE SWEETNESS</div>
-          <h2>忙碌的日子，<br>也要來點甜。</h2>
-          <p>「餡在很紅」想把簡單的幸福，包進一顆顆熱呼呼的車輪餅裡。招牌紅豆、香濃奶油、玉米起司、抹茶卡士達與古早味蘿蔔絲，甜甜鹹鹹，陪你度過每個午後。</p>
-          <a class="btn" href="#visit">到店吃一份幸福</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="location" id="visit">
-      <div class="section-inner">
-        <div class="section-kicker">FIND US</div>
-        <h2>來店找我們</h2>
-        <p class="lead">想吃現做熱騰騰的爆餡紅豆餅？歡迎來林口找我們！</p>
-        <div class="info-grid">
-          <div class="info"><small>STORE ADDRESS</small><strong>新北市林口區<br>粉寮路一段 101 號</strong></div>
-          <div class="info"><small>OPENING HOURS</small><strong>每日 10:00 – 21:00</strong></div>
-        </div>
-        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%8C%97%E5%B8%82%E6%9E%97%E5%8F%A3%E5%8D%80%E7%B2%89%E5%AF%AE%E8%B7%AF%E4%B8%80%E6%AE%B5101%E8%99%9F" target="_blank" rel="noopener">在 Google 地圖上找我們 ↗</a>
-      </div>
-    </section>
-  </main>
-  <footer>© <span id="year"></span> 餡在很紅｜爆餡紅豆餅・把幸福包進每一口</footer>
-  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
-</body>
-</html>
+目前尚未連接店家收單服務，店家不會收到此筆訂單。`);$('checkoutShade').classList.remove('open')};
+const n=document.getElementById('nav');document.getElementById('toggle').onclick=()=>n.classList.toggle('show');n.querySelectorAll('a').forEach(a=>a.onclick=()=>n.classList.remove('show'));renderProducts();renderCart();
+</script></body></html>
